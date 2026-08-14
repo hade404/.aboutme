@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Илья · Вайб-кодер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #f5f3eb 0%, #e8f5e9 100%);
+            color: #5a6b5a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+        .fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 8px 32px rgba(90, 107, 90, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 4px solid #c5e1a5;
+            box-shadow: 0 4px 16px rgba(129, 199, 132, 0.3);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 500;
+            color: #6b8e6b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            font-weight: 300;
+            color: #8fa98f;
+            margin-bottom: 8px;
+        }
+
+        .age {
+            font-size: 0.95em;
+            color: #a5b5a5;
+            font-weight: 300;
+        }
+
+        .content {
+            margin: 40px 0;
+        }
+
+        .section {
+            background: rgba(245, 243, 235, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 1.3em;
+            color: #6b8e6b;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .section p {
+            line-height: 1.8;
+            font-weight: 300;
+            color: #6a7b6a;
+        }
+
+        .anime-gif {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 4px 16px rgba(129, 199, 132, 0.2);
+        }
+
+        .contact {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #a5d6a7 0%, #c5e1a5 100%);
+            color: #5a6b5a;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(129, 199, 132, 0.3);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(129, 199, 132, 0.4);
+        }
+
+        .timezone {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #a5b5a5;
+            font-weight: 300;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px 12px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(129, 199, 132, 0.2);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: #8fa98f;
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.9em;
+            font-weight: 400;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            color: #6b8e6b;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #a5d6a7 0%, #c5e1a5 100%);
+            color: #5a6b5a;
+        }
+
+        @media (max-width: 600px) {
+            .lang-switch {
+                top: 15px;
+                right: 15px;
+                padding: 6px 10px;
+            }
+
+            .lang-btn {
+                font-size: 0.85em;
+                padding: 4px 8px;
+            }
+            .container {
+                padding: 40px 25px;
+                border-radius: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <div class="container">
+        <div class="header fade-in">
+            <div class="avatar">
+                <img src="https://i.pinimg.com/736x/df/80/fe/df80fe2d3072c15ae3646d8466488769.jpg" alt="Табакошка">
+            </div>
+            <h1 data-ru="Илья" data-en="Ilya">Илья</h1>
+            <div class="subtitle" data-ru="вайб-кодер" data-en="vibe coder">вайб-кодер</div>
+            <div class="age" data-ru="17 лет" data-en="17 years old">17 лет</div>
+        </div>
+
+        <img class="anime-gif fade-in" src="https://64.media.tumblr.com/76eca50d6f8f7ee00603b5ad69cfb005/cb203798532cd9d8-5f/s400x600/0f4cbc186569ba867e8bfa5cb9230908e95fc121.gifv" alt="Табакошка">
+
+        <div class="content">
+            <div class="section fade-in">
+                <h2 data-ru="обо мне" data-en="about me">обо мне</h2>
+                <p data-ru="кодю в своем вайбе вместе с клодом. люблю минимализм, пастельные цвета и создавать что-то красивое и уютное." data-en="i code in my vibe with claude. love minimalism, pastel colors and creating something beautiful and cozy.">кодю в своем вайбе вместе с клодом. люблю минимализм, пастельные цвета и создавать что-то красивое и уютное.</p>
+            </div>
+
+            <div class="section fade-in">
+                <h2 data-ru="чем занимаюсь" data-en="what i do">чем занимаюсь</h2>
+                <p data-ru="пишу код на claude, создаю минималистичные проекты. люблю экспериментировать с дизайном и находить баланс между простотой и эстетикой." data-en="i write code with claude, create minimalistic projects. love experimenting with design and finding balance between simplicity and aesthetics.">пишу код на claude, создаю минималистичные проекты. люблю экспериментировать с дизайном и находить баланс между простотой и эстетикой.</p>
+            </div>
+        </div>
+
+        <div class="contact fade-in">
+            <a href="https://t.me/hadehub" class="contact-link" target="_blank" data-ru="мой тгк" data-en="my telegram">мой тгк</a>
+        </div>
+
+        <div class="timezone" data-ru="📍 Москва · UTC+3" data-en="📍 Moscow · UTC+3">
+            📍 Москва · UTC+3
+        </div>
+    </div>
+
+    <script>
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const elements = document.querySelectorAll('[data-ru][data-en]');
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.dataset.lang;
+
+                langButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                elements.forEach(el => {
+                    el.textContent = el.dataset[lang];
+                });
+
+                localStorage.setItem('preferred-lang', lang);
+            });
+        });
+
+        const savedLang = localStorage.getItem('preferred-lang');
+        if (savedLang) {
+            const btn = document.querySelector(`.lang-btn[data-lang="${savedLang}"]`);
+            if (btn) btn.click();
+        }
+    </script>
+</body>
+</html>
